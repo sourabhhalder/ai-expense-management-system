@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* ── Dark mode via .dark class on <html> ── */
+@variant dark (&:where(.dark, .dark *));
+
+/* ════════════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════════════ */
+:root {
+  --brand-gradient: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+  --glow-blue:   0 0 30px rgba(37, 99, 235, 0.35);
+  --glow-teal:   0 0 30px rgba(13, 148, 136, 0.35);
+  --glow-purple: 0 0 30px rgba(124, 58, 237, 0.35);
+  --glass-light: rgba(255,255,255,0.72);
+  --glass-dark:  rgba(15,23,42,0.72);
+}
+
+/* ════════════════════════════════════════
+   KEYFRAMES
+════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0);      }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-18px); }
+}
+@keyframes floatAlt {
+  0%, 100% { transform: translateY(0) rotate(0deg);    }
+  50%       { transform: translateY(-12px) rotate(6deg); }
+}
+@keyframes gradientShift {
+  0%,100% { background-position: 0%   50%; }
+  50%      { background-position: 100% 50%; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+@keyframes pulseRing {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0;   }
+}
+@keyframes borderGlow {
+  0%,100% { border-color: rgba(37,99,235,0.4);  }
+  50%      { border-color: rgba(13,148,136,0.8); }
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ════════════════════════════════════════
+   UTILITY ANIMATION CLASSES
+════════════════════════════════════════ */
+.animate-fade-up     { animation: fadeUp     0.7s cubic-bezier(.22,1,.36,1) both; }
+.animate-fade-in     { animation: fadeIn     0.6s ease both; }
+.animate-slide-left  { animation: slideLeft  0.7s cubic-bezier(.22,1,.36,1) both; }
+.animate-slide-right { animation: slideRight 0.7s cubic-bezier(.22,1,.36,1) both; }
+.animate-scale-in    { animation: scaleIn    0.6s cubic-bezier(.22,1,.36,1) both; }
+.animate-float       { animation: float      4s ease-in-out infinite; }
+.animate-float-alt   { animation: floatAlt   5s ease-in-out infinite; }
+.animate-spin-slow   { animation: spin-slow 18s linear infinite; }
+.animate-pulse-ring  { animation: pulseRing  2s ease-out infinite; }
+.animate-blink       { animation: blink      1.2s step-end infinite; }
+
+/* Staggered delay helpers */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* Scroll-reveal (controlled via JS adding .revealed) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(.22,1,.36,1), transform 0.65s cubic-bezier(.22,1,.36,1);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left  { opacity:0; transform:translateX(-32px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+.reveal-right { opacity:0; transform:translateX(32px);  transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+.reveal-left.revealed, .reveal-right.revealed { opacity:1; transform:translateX(0); }
+.reveal-scale { opacity:0; transform:scale(0.9); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); }
+.reveal-scale.revealed { opacity:1; transform:scale(1); }
+
+/* ════════════════════════════════════════
+   GRADIENT TEXT
+════════════════════════════════════════ */
+.gradient-text {
+  background: linear-gradient(135deg,#2563eb 0%,#14b8a6 50%,#6366f1 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+.gradient-text-warm {
+  background: linear-gradient(135deg,#f59e0b 0%,#ef4444 50%,#ec4899 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ════════════════════════════════════════
+   GLASS CARDS
+════════════════════════════════════════ */
+.glass {
+  background: var(--glass-light);
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+}
+.dark .glass {
+  background: var(--glass-dark);
+}
+.glow-card {
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.glow-card:hover {
+  box-shadow: var(--glow-blue);
+  transform: translateY(-3px);
+}
+
+/* ════════════════════════════════════════
+   RECHARTS & CHARTS
+════════════════════════════════════════ */
+.gauge-label { fill: currentColor; font-size: 30px; font-weight: 800; }
+.recharts-layer { overflow: visible; }
+.recharts-tooltip-wrapper { z-index: 50 !important; }
+
+/* ════════════════════════════════════════
+   LEAFLET OVERRIDES
+════════════════════════════════════════ */
+.leaflet-container { z-index: 0 !important; border-radius: inherit; }
+
+/* ════════════════════════════════════════
+   BLOG CARD HOVER EFFECT
+════════════════════════════════════════ */
+.blog-card-img { transition: transform 0.5s cubic-bezier(.22,1,.36,1); }
+.blog-card:hover .blog-card-img { transform: scale(1.06); }
+
+/* ════════════════════════════════════════
+   MISC
+════════════════════════════════════════ */
+html { scroll-behavior: smooth; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+#root { min-height: 100svh; }
+::selection { background: rgba(37,99,235,0.25); }
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; }

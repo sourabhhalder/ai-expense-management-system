@@ -1,0 +1,9 @@
+/* Only recharts-specific overrides that can't be done with Tailwind */
+.gauge-label { fill: currentColor; font-size: 30px; font-weight: 800; }
+
+.custom-tooltip {
+  background: var(--tw-bg);
+}
+
+/* Candlestick bar shapes use SVG – ensure no pointer-events blockage */
+.recharts-layer { overflow: visible; }
